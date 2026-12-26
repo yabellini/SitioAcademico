@@ -1,0 +1,24 @@
+{{ define "main" }}
+<main class="page-main pa4" role="main">
+  <section class="blog-intro mw7 center mb5">
+    <h2 class="f2 f1-ns lh-solid tc center fw4">{{ .Title | markdownify }}</h2>
+    {{ with .Description }}<p class="f6 f5-ns measure lh-copy tc center">{{ . | markdownify }}</p>{{ end }}
+  </section>
+  <section class="search-content mw7 center">
+    <div class="search-box mb4">
+      <label for="search-input" class="visually-hidden">Search</label>
+      <input
+        type="search"
+        id="search-input"
+        class="input-reset ba b--black-20 pa2 db w-100 br2"
+        placeholder="Type to search title, section, and content…"
+        autocomplete="off"
+      >
+    </div>
+    <p id="search-status" class="f7 gray" aria-live="polite"></p>
+    <ul id="search-results" class="list pl0 mv0"></ul>
+  </section>
+</main>
+{{ $searchJs := resources.Get "js/search.js" | js.Build "search.js" | minify | fingerprint }}
+<script src="{{ $searchJs.RelPermalink }}" integrity="{{ $searchJs.Data.Integrity }}" defer></script>
+{{ end }}

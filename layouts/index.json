@@ -1,0 +1,15 @@
+{{- $pages := where site.Pages "Kind" "in" (slice "page" "section") -}}
+{{- $pages = where $pages "Params.searchExclude" "ne" true -}}
+[
+{{- range $index, $page := $pages -}}
+  {{- if $index }},{{ end -}}
+  {
+    "title": {{ $page.Title | jsonify }},
+    "section": {{ $page.Section | jsonify }},
+    "summary": {{ .Plain | htmlUnescape | truncate 200 | jsonify }},
+    "content": {{ .Plain | htmlUnescape | truncate 1000 | jsonify }},
+    "permalink": {{ .RelPermalink | jsonify }},
+    "date": {{ .Date.Format "2006-01-02" | jsonify }}
+  }
+{{- end -}}
+]
