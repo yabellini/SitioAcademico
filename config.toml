@@ -15,6 +15,9 @@ preserveTaxonomyNames = true
 ignoreFiles = ["\\.Rmd$", "\\.Rmarkdown$", "_cache$", "\\.knit\\.md$", "\\.utf8\\.md$"]
 enableEmoji = true
 
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+
 [markup]
   defaultMarkdownHandler = "goldmark"
   [markup.goldmark.renderer]
@@ -164,6 +167,11 @@ enableEmoji = true
     title = "Conferences Portfolio"
     url = "/conferences/"
     weight = 6
+  [[menu.header]]
+    name = "Search"
+    title = "Search the site"
+    url = "/search/"
+    weight = 7
 
 #  [[menu.header]]
 #    name = "A collection"
